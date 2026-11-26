@@ -35,15 +35,15 @@ TABLES = {
     "oneway_date_condition.csv": (("sum",), ("condition",)),
     "oneway_date.csv": (("sum",), DATE_COLUMNS),
 }
-for subgroup in ("region", "stp", "age_group", "sex", "ethnicity", "imd"):
+for subgroup in ("region", "stp", "age_group", "sex", "ethnicity", "ethnicity2", "imd"):
     TABLES[f"oneway_{subgroup}.csv"] = (("sum",), (subgroup,))
 
 TABLES["twoway_date_condition.csv"] = (CONDITION_COUNT_COLUMNS, DATE_COLUMNS)
-for subgroup in ("region", "stp", "age_group", "sex", "ethnicity", "imd"):
+for subgroup in ("region", "stp", "age_group", "sex", "ethnicity", "ethnicity2", "imd"):
     TABLES[f"twoway_{subgroup}_condition.csv"] = (CONDITION_COUNT_COLUMNS, (subgroup,))
 
-for subgroup in ("region", "stp", "age_group", "sex", "ethnicity", "imd"):
-    group_column = "region_num" if subgroup == "region" else subgroup
+for subgroup in ("region", "stp", "age_group", "sex", "ethnicity", "ethnicity2", "imd"):
+    group_column = "region" if subgroup == "region" else subgroup
     TABLES[f"threeway_condition_date_{subgroup}.csv"] = (CONDITION_COUNT_COLUMNS, DATE_COLUMNS + (group_column,))
 
 

@@ -30,7 +30,7 @@ log using "output/PF_WP2_P2_obj1_totals.log", replace
 
 *Load data for obj1 analysis, and save a copy dta
 cd "$projectdir"
-import delimited "output/dataset_patients_combined_obj1.csv", clear
+import delimited "output/dataset_patients_obj1_numerator.csv", clear
 *import delimited "output/dataset_patients_combined.csv", clear
 save "output/PF WP2 P2 dummy patient raw data updates Aug26.dta", replace
 
@@ -94,9 +94,24 @@ replace inc_pt_all_eligible="0" if inc_pt_all_eligible =="F"
 
 destring inc_pt_otitis_media inc_pt_sinusitis inc_pt_sore_throat inc_pt_insect_bites inc_pt_shingles inc_pt_impetigo inc_pt_uuti inc_pt_all_eligible, replace    
 
+*group ethnicity
+*White=Other White	10, White British	12, White Irish	13
+*Mixed=Other Mixed	8, White and African	14, White and Asian	15, White and Caribbean	16
+*Asian or Asian British=Bangladeshi	3, Indian	6, Other South Asian	9, Pakistani	11
+*-Black or Black British=African	1, Caribbean	4, Other Black	7
+*Chinese or Other Ethnic Groups=All other ethnic groups	2, Chinese	5
+* missing=Missing	-1
+
+gen ethnicity2 = ""
+
+replace ethnicity2 = "white"   if inlist(ethnicity, 10, 12, 13)
+replace ethnicity2 = "mixed"   if inlist(ethnicity, 8, 14, 15, 16)
+replace ethnicity2 = "asian"   if inlist(ethnicity, 3, 6, 9, 11)
+replace ethnicity2 = "black"   if inlist(ethnicity, 1, 4, 7)
+replace ethnicity2 = "chinese" if inlist(ethnicity, 2, 5)
+replace ethnicity2 = "missing" if ethnicity == -1
 
 set more off
-
 
 *log using "output/PF_WP2_P2_obj1_totals.log", text replace
 
@@ -200,7 +215,13 @@ export delimited using "output/oneway_ethnicity.csv", replace
 
 restore
 
+preserve
 
+*statsby sum=r(sum), by(ethnicity2) clear: summarize num_pf_cons_all
+collapse (sum) sum=num_pf_cons_all, by(ethnicity2)
+export delimited using "output/oneway_ethnicity2.csv", replace
+
+restore
 *------------------------------------------------------------
 * Total PF consultations by IMD
 *------------------------------------------------------------
@@ -298,6 +319,13 @@ reshape wide sum, i(ethnicity) j(condition) string
 
 export delimited using "output/twoway_ethnicity_condition.csv", replace
 
+use `reshaped', clear
+collapse (sum) sum=num_pf_cons, by(ethnicity2 condition)
+*statsby sum=r(sum), by(ethnicity2 condition) clear: summarize num_pf_cons
+reshape wide sum, i(ethnicity2) j(condition) string
+
+export delimited using "output/twoway_ethnicity2_condition.csv", replace
+
 
 *------------------------------------------------------------
 * IMD × condition
@@ -323,15 +351,15 @@ use `reshaped', clear
 collapse (sum) sum=num_pf_cons, by(condition index_date_stata region)
 format index_date_stata %tdCCYY-NN-DD
 
-replace region="North_East" if region=="North East"
-replace region="North_West" if region=="North West"
-replace region="South _East" if region=="South East"
-replace region="South _West" if region=="South West"
-replace region="West_Midlands" if region=="West Midlands"
-replace region="Yorkshire_and_The_Humber" if region=="Yorkshire and The Humber"
-encode region, generate(region_num)
-drop region
-reshape wide sum, i(index_date_stata region_num) j(condition) string
+*replace region="North_East" if region=="North East"
+*replace region="North_West" if region=="North West"
+*replace region="South _East" if region=="South East"
+*replace region="South _West" if region=="South West"
+*replace region="West_Midlands" if region=="West Midlands"
+*replace region="Yorkshire_and_The_Humber" if region=="Yorkshire and The Humber"
+*encode region, generate(region_num)
+*drop region
+reshape wide sum, i(index_date_stata region) j(condition) string
 gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 *gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
@@ -392,12 +420,24 @@ use `reshaped', clear
 *statsby sum=r(sum), by(condition index_date_stata ethnicity) clear: summarize num_pf_cons
 collapse (sum) sum=num_pf_cons, by(condition index_date_stata ethnicity)
 format index_date_stata %tdCCYY-NN-DD
-replace ethnicity = subinstr(ethnicity, " ", "_", .)
+*replace ethnicity = subinstr(ethnicity, " ", "_", .)
 reshape wide sum, i(ethnicity index_date_stata) j(condition) string
 gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 *gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
 export delimited using "output/threeway_condition_date_ethnicity.csv", replace
+
+use `reshaped', clear
+
+*statsby sum=r(sum), by(condition index_date_stata ethnicity2) clear: summarize num_pf_cons
+collapse (sum) sum=num_pf_cons, by(condition index_date_stata ethnicity2)
+format index_date_stata %tdCCYY-NN-DD
+*replace ethnicity2 = subinstr(ethnicity2, " ", "_", .)
+reshape wide sum, i(ethnicity2 index_date_stata) j(condition) string
+gen date = string(index_date_stata, "%tdCCYY/NN/DD")
+*gen date = string(index_date_stata, "%tdDD/NN/CCYY")
+order date
+export delimited using "output/threeway_condition_date_ethnicity2.csv", replace
 
 
 *------------------------------------------------------------
@@ -408,7 +448,7 @@ use `reshaped', clear
 *statsby sum=r(sum), by(condition index_date_stata imd) clear: summarize num_pf_cons
 collapse (sum) sum=num_pf_cons, by(condition index_date_stata imd)
 format index_date_stata %tdCCYY-NN-DD
-replace imd="5" if imd== "5 (Least Deprived)"
+*replace imd="5" if imd== "5 (Least Deprived)"
 reshape wide sum, i(imd index_date_stata) j(condition) string
 gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 *gen date = string(index_date_stata, "%tdDD/NN/CCYY")
