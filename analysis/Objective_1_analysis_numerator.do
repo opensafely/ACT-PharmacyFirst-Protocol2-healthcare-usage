@@ -50,7 +50,6 @@ tostring index_date, replace
 generate index_date_stata = date(index_date, "YMD")
 **generate index_date_stata = daily(index_date, "DMY")
 
-*generate index_date_stata = date(index_date, "YMD")
 format index_date_stata %td
 *create variable for all PF conditions added together (consultation level)
 gen num_pf_cons_all=num_pf_cons_uti +num_pf_cons_sinusitis +num_pf_cons_ibite +num_pf_cons_otitismedia +num_pf_cons_sorethroat +num_pf_cons_shingles +num_pf_cons_impetigo

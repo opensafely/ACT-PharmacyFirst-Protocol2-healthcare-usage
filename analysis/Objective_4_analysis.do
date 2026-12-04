@@ -35,8 +35,8 @@ import delimited "output/dataset_patients_obj4_numerator.csv", clear
 *save "output/PF WP2 P2 obj4 dummy patient raw data updates Nov26.dta", replace
 
 
-*generate index_date_stata = date(index_date, "YMD")
-generate index_date_stata = date(index_date, "DMY")
+generate index_date_stata = date(index_date, "YMD")
+*generate index_date_stata = date(index_date, "DMY")
 format index_date_stata %td
 
 
