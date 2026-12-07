@@ -34,8 +34,10 @@ import delimited "output/dataset_patients_obj3_numerator.csv", clear
 *import delimited "output/dataset_patients_combined.csv", clear
 *save "output/PF WP2 P2 Obj3 dummy patient raw data updates Nov26.dta", replace
 
+tostring index_date, replace
 generate index_date_stata = date(index_date, "YMD")
 *generate index_date_stata = date(index_date, "DMY")
+
 format index_date_stata %td
 *create variable for all PF conditions added together (consultation level)
 gen num_PF_GP_cons_all=num_gp_cons_uti+num_gp_cons_sinusitis+num_gp_cons_ibite+num_gp_cons_otitismedia+num_gp_cons_sorethroat+num_gp_cons_shingles+num_gp_cons_impetigo+num_gp_cons_ibite_strict
