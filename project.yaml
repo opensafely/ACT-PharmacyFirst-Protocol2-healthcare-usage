@@ -922,36 +922,36 @@ actions:
          threeway: output/threeway_*_release.csv
 
   run_objective_1_analysis_denom:
-     run: stata-mp:v1 analysis/Objective_1_denom_Dec26.do --output output/PF_WP2_P2_obj1_totals.log
+     run: stata-mp:v1 analysis/denom_saving_memory_dec26.do --output output/denom/run_objective_1_analysis_denom.log
      needs: [preprocess_objective_1_data]
      outputs:
        moderately_sensitive:
-         log1: output/PF_WP2_P2_objective_1_denom_Dec26.log
-         table0: output/pf_cons_general_denom.csv
-         table1: output/oneway_date_condition_denom.csv
-         table2: output/oneway_date_denom.csv
-         table3: output/oneway_region_denom.csv
-         table4: output/oneway_stp_denom.csv
-         table5: output/oneway_age_group_denom.csv
-         table6: output/oneway_sex_denom.csv
-         table7: output/oneway_ethnicity_denom.csv
-         table8: output/oneway_ethnicity2_denom.csv
-         table9: output/oneway_imd_denom.csv
-         table10: output/twoway_date_condition_denom.csv
-         table11: output/twoway_region_condition_denom.csv
-         table12: output/twoway_stp_condition_denom.csv
-         table13: output/twoway_age_group_condition_denom.csv
-         table14: output/twoway_sex_condition_denom.csv
-         table15: output/twoway_ethnicity_condition_denom.csv
-         table16: output/twoway_ethnicity2_condition_denom.csv
-         table17: output/twoway_imd_condition_denom.csv
-         table18: output/threeway_condition_date_region_denom.csv
-         table19: output/threeway_condition_date_stp_denom.csv
-         table20: output/threeway_condition_date_age_group_denom.csv
-         table21: output/threeway_condition_date_sex_denom.csv
-         table22: output/threeway_condition_date_ethnicity_denom.csv
-         table23: output/threeway_condition_date_ethnicity2_denom.csv
-         table24: output/threeway_condition_date_imd_denom.csv
+         log1: output/denom/PF_WP2_P2_objective_1_denom_Dec26.log
+         table0: output/denom/pf_cons_general_denom.csv
+         table1: output/denom/oneway_date_condition_denom.csv
+         table2: output/denom/oneway_date_denom.csv
+         table3: output/denom/oneway_region_denom.csv
+         table4: output/denom/oneway_stp_denom.csv
+         table5: output/denom/oneway_age_group_denom.csv
+         table6: output/denom/oneway_sex_denom.csv
+         table7: output/denom/oneway_ethnicity_denom.csv
+         table8: output/denom/oneway_ethnicity2_denom.csv
+         table9: output/denom/oneway_imd_denom.csv
+         table10: output/denom/twoway_date_condition_denom.csv
+         table11: output/denom/twoway_region_condition_denom.csv
+         table12: output/denom/twoway_stp_condition_denom.csv
+         table13: output/denom/twoway_age_group_condition_denom.csv
+         table14: output/denom/twoway_sex_condition_denom.csv
+         table15: output/denom/twoway_ethnicity_condition_denom.csv
+         table16: output/denom/twoway_ethnicity2_condition_denom.csv
+         table17: output/denom/twoway_imd_condition_denom.csv
+         table18: output/denom/threeway_condition_date_region_denom.csv
+         table19: output/denom/threeway_condition_date_stp_denom.csv
+         table20: output/denom/threeway_condition_date_age_group_denom.csv
+         table21: output/denom/threeway_condition_date_sex_denom.csv
+         table22: output/denom/threeway_condition_date_ethnicity_denom.csv
+         table23: output/denom/threeway_condition_date_ethnicity2_denom.csv
+         table24: output/denom/threeway_condition_date_imd_denom.csv
 
   run_objective_2_analysis:
     run: python:v2 python analysis/objective_2_analysis.py

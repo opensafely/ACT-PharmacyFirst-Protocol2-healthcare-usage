@@ -12,11 +12,6 @@ OUTPUT: 		    	logfiles, printed to folder $Logdir
 global projectdir `c(pwd)'
 di "$projectdir"
 
-/*
-capture mkdir "$projectdir/output/data"
-capture mkdir "$projectdir/output/tables"
-capture mkdir "$projectdir/output/figures"
-*/
 
 *Set and display log filepaths - logdir is set but not used
 global logdir "$projectdir/logs"

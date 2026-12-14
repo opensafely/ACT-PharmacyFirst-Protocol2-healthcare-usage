@@ -12,11 +12,7 @@ OUTPUT: 		    	logfiles, printed to folder $Logdir
 global projectdir `c(pwd)'
 di "$projectdir"
 
-/*
-capture mkdir "$projectdir/output/data"
-capture mkdir "$projectdir/output/tables"
-capture mkdir "$projectdir/output/figures"
-*/
+
 capture mkdir "output"
 capture mkdir "output/obj3"
 
