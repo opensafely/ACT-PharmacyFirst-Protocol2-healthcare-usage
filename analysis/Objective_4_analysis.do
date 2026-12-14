@@ -17,6 +17,8 @@ capture mkdir "$projectdir/output/data"
 capture mkdir "$projectdir/output/tables"
 capture mkdir "$projectdir/output/figures"
 */
+capture mkdir "output"
+capture mkdir "output/obj4"
 
 *Set and display log filepaths - logdir is set but not used
 global logdir "$projectdir/logs"
@@ -150,7 +152,7 @@ set more off
 preserve
 
 contract num_ae_cons_all_primary, freq(count) percent(percentage) nomiss
-export delimited using "output/ae_primary_cons_general obj4.csv", replace
+export delimited using "output/obj4/ae_primary_cons_general_obj4.csv", replace
 
 restore
 
@@ -182,7 +184,7 @@ replace ethnicity2 = "missing" if ethnicity == -1
 ********
 *Primary outcome
 *********
-*log using "output/PF_WP2_P2_obj1_totals.log", text replace
+*log using "output/obj4/PF_WP2_P2_obj1_totals.log", text replace
 
 **********************************************************
 ***One-way comparison: total PF consultations by...
@@ -205,7 +207,7 @@ rename ae_ num_ae_visits
 
 statsby sum=r(sum), by(condition) clear: summarize num_ae_visits
 
-export delimited using "output/oneway_date_condition_obj4.csv",replace
+export delimited using "output/obj4/oneway_date_condition_primary_obj4.csv", replace
 
 restore
 
@@ -221,7 +223,7 @@ format index_date_stata %tdDD/NN/CCYY
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/oneway_date_primary_obj4.csv", replace
+export delimited using "output/obj4/oneway_date_primary_obj4.csv", replace
 
 restore
 
@@ -233,7 +235,7 @@ preserve
 
 *statsby sum=r(sum), by(region) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(region)
-export delimited using "output/oneway_primary_region_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_region_obj4.csv", replace
 
 restore
 
@@ -245,7 +247,7 @@ preserve
 
 *statsby sum=r(sum), by(stp) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(stp)
-export delimited using "output/oneway_primary_stp.csv_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_stp.csv_obj4.csv", replace
 
 restore
 
@@ -257,7 +259,7 @@ preserve
 
 *statsby sum=r(sum), by(age_group) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(age_group)
-export delimited using "output/oneway_primary_age_group_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_age_group_obj4.csv", replace
 
 restore
 
@@ -269,7 +271,7 @@ preserve
 
 *statsby sum=r(sum), by(sex) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(sex)
-export delimited using "output/oneway_primary_sex_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_sex_obj4.csv", replace
 
 restore
 
@@ -281,7 +283,7 @@ preserve
 
 *statsby sum=r(sum), by(ethnicity) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(ethnicity)
-export delimited using "output/oneway_primary_ethnicity_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_ethnicity_obj4.csv", replace
 
 restore
 
@@ -289,7 +291,7 @@ preserve
 
 *statsby sum=r(sum), by(ethnicity2) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(ethnicity2)
-export delimited using "output/oneway_primary_ethnicity2_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_ethnicity2_obj4.csv", replace
 
 restore
 
@@ -301,7 +303,7 @@ preserve
 
 *statsby sum=r(sum), by(imd) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_primary, by(imd)
-export delimited using "output/oneway_primary_imd_obj4.csv", replace
+export delimited using "output/obj4/oneway_primary_imd_obj4.csv", replace
 
 restore
 
@@ -326,7 +328,7 @@ format index_date_stata %tdDD/NN/CCYY
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/oneway_date_non_primary_obj4.csv", replace
+export delimited using "output/obj4/oneway_date_non_primary_obj4.csv", replace
 
 restore
 
@@ -338,7 +340,7 @@ preserve
 
 *statsby sum=r(sum), by(region) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(region)
-export delimited using "output/oneway_non_primary_region_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_region_obj4.csv", replace
 
 restore
 
@@ -350,7 +352,7 @@ preserve
 
 *statsby sum=r(sum), by(stp) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(stp)
-export delimited using "output/oneway_non_primary_stp.csv_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_stp.csv_obj4.csv", replace
 
 restore
 
@@ -362,7 +364,7 @@ preserve
 
 *statsby sum=r(sum), by(age_group) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(age_group)
-export delimited using "output/oneway_non_primary_age_group_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_age_group_obj4.csv", replace
 
 restore
 
@@ -374,7 +376,7 @@ preserve
 
 *statsby sum=r(sum), by(sex) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(sex)
-export delimited using "output/oneway_non_primary_sex_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_sex_obj4.csv", replace
 
 restore
 
@@ -386,7 +388,7 @@ preserve
 
 *statsby sum=r(sum), by(ethnicity) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(ethnicity)
-export delimited using "output/oneway_non_primary_ethnicity_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_ethnicity_obj4.csv", replace
 
 restore
 
@@ -394,7 +396,7 @@ preserve
 
 *statsby sum=r(sum), by(ethnicity2) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(ethnicity2)
-export delimited using "output/oneway_non_primary_ethnicity2_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_ethnicity2_obj4.csv", replace
 
 restore
 
@@ -406,7 +408,7 @@ preserve
 
 *statsby sum=r(sum), by(imd) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_ae_cons_all_non_primary, by(imd)
-export delimited using "output/oneway_non_primary_imd_obj4.csv", replace
+export delimited using "output/obj4/oneway_non_primary_imd_obj4.csv", replace
 
 restore
 
@@ -432,7 +434,7 @@ restore
 * Date × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(index_date_stata condition)
+collapse (sum) sum=num_ae_visits, by(index_date_stata condition)
 *statsby sum=r(sum), by(index_date_stata condition) clear: summarize num_pf_cons
 reshape wide sum, i(index_date_stata) j(condition) string
 format index_date_stata %tdDD/NN/CCYY
@@ -440,129 +442,73 @@ format index_date_stata %tdDD/NN/CCYY
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/twoway_date_primary_condition_obj4.csv", replace
+export delimited using "output/obj4/twoway_date_condition_obj4.csv", replace
 
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(index_date_stata condition)
-*statsby sum=r(sum), by(index_date_stata condition) clear: summarize num_pf_cons
-reshape wide sum, i(index_date_stata) j(condition) string
-format index_date_stata %tdDD/NN/CCYY
-*format index_date_stata %tdCCYY/NN/DD
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/twoway_date_non_primary_condition_obj4.csv", replace
+
 *------------------------------------------------------------
 * Region × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(region condition)
+collapse (sum) sum=num_ae_visits, by(region condition)
 *statsby sum=r(sum), by(region condition) clear: summarize num_pf_cons
 reshape wide sum, i(region) j(condition) string
-export delimited using "output/twoway_region_primary_condition_obj4.csv", replace
+export delimited using "output/obj4/twoway_region_condition_obj4.csv", replace
 
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(region condition)
-*statsby sum=r(sum), by(region condition) clear: summarize num_pf_cons
-reshape wide sum, i(region) j(condition) string
-export delimited using "output/twoway_region_non_primary_condition_obj4.csv", replace
 *------------------------------------------------------------
 * STP × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(region condition)
+collapse (sum) sum=num_ae_visits, by(region condition)
 *statsby sum=r(sum), by(region condition) clear: summarize num_pf_cons
 reshape wide sum, i(region) j(condition) string
-export delimited using "output/twoway_stp_primary_condition_obj4.csv", replace
+export delimited using "output/obj4/twoway_stp_condition_obj4.csv", replace
 
-
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(region condition)
-*statsby sum=r(sum), by(region condition) clear: summarize num_pf_cons
-reshape wide sum, i(region) j(condition) string
-export delimited using "output/twoway_stp_non_primary_condition_obj4.csv", replace
 *------------------------------------------------------------
 * Age group × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(age_group condition)
+collapse (sum) sum=num_ae_visits, by(age_group condition)
 *statsby sum=r(sum), by(age_group condition) clear: summarize num_pf_cons
 reshape wide sum, i(age_group) j(condition) string
-export delimited using "output/twoway_age_group_non_primary_condition_obj4.csv", replace
-
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(age_group condition)
-*statsby sum=r(sum), by(age_group condition) clear: summarize num_pf_cons
-reshape wide sum, i(age_group) j(condition) string
-export delimited using "output/twoway_age_group_primary_condition_obj4.csv", replace
-
+export delimited using "output/obj4/twoway_age_group_condition_obj4.csv", replace
 
 *------------------------------------------------------------
 * Sex × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(sex condition)
+collapse (sum) sum=num_ae_visits, by(sex condition)
 *statsby sum=r(sum), by(sex condition) clear: summarize num_pf_cons
 reshape wide sum, i(sex) j(condition) string
 
 export delimited using "output/twoway_sex_primary_condition_obj4.csv", replace
 
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(sex condition)
-*statsby sum=r(sum), by(sex condition) clear: summarize num_pf_cons
-reshape wide sum, i(sex) j(condition) string
-
-export delimited using "output/twoway_sex_non_primary_condition_obj4.csv", replace
-
-
 *------------------------------------------------------------
 * Ethnicity × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(ethnicity condition)
+collapse (sum) sum=num_ae_visits, by(ethnicity condition)
 *statsby sum=r(sum), by(ethnicity condition) clear: summarize num_pf_cons
 reshape wide sum, i(ethnicity) j(condition) string
 
-export delimited using "output/twoway_ethnicity_primary_condition_obj4.csv", replace
+export delimited using "output/twoway_ethnicity_condition_obj4.csv", replace
 
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(ethnicity2 condition)
+collapse (sum) sum=num_ae_visits, by(ethnicity2 condition)
 *statsby sum=r(sum), by(ethnicity2 condition) clear: summarize num_pf_cons
 reshape wide sum, i(ethnicity2) j(condition) string
 
-export delimited using "output/twoway_ethnicity2_primary_condition_obj4.csv"
+export delimited using "output/obj4/twoway_ethnicity2_condition_obj4.csv", replace
 
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(ethnicity condition)
-*statsby sum=r(sum), by(ethnicity condition) clear: summarize num_pf_cons
-reshape wide sum, i(ethnicity) j(condition) string
-
-export delimited using "output/twoway_ethnicity_non_primary_condition_obj4.csv", replace
-
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(ethnicity2 condition)
-*statsby sum=r(sum), by(ethnicity2 condition) clear: summarize num_pf_cons
-reshape wide sum, i(ethnicity2) j(condition) string
-
-export delimited using "output/twoway_ethnicity2_non_primary_condition_obj4.csv"
 
 *------------------------------------------------------------
 * IMD × condition
 *------------------------------------------------------------
 use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_primary, by(imd condition)
+collapse (sum) sum=num_ae_visits, by(imd condition)
 *statsby sum=r(sum), by(imd condition) clear: summarize num_pf_cons
 reshape wide sum, i(imd) j(condition) string
 
-export delimited using "output/twoway_imd_primary_condition_obj4.csv", replace
-
-
-use `reshaped', clear
-collapse (sum) sum=num_ae_cons_all_non_primary, by(imd condition)
-*statsby sum=r(sum), by(imd condition) clear: summarize num_pf_cons
-reshape wide sum, i(imd) j(condition) string
-
-export delimited using "output/twoway_imd_non_primary_condition_obj4.csv", replace
+export delimited using "output/obj4/twoway_imd_condition_obj4.csv", replace
 
 
 **********************************************************
@@ -575,7 +521,7 @@ export delimited using "output/twoway_imd_non_primary_condition_obj4.csv", repla
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata region) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata region)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata region)
 format index_date_stata %tdCCYY-NN-DD
 
 *replace region="North_West" if region=="North West"
@@ -590,27 +536,9 @@ reshape wide sum, i(index_date_stata region) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_region_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_region_obj4.csv", replace
 
 use `reshaped', clear
-
-*statsby sum=r(sum), by(condition index_date_stata region) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata region)
-format index_date_stata %tdCCYY-NN-DD
-
-*replace region="North_West" if region=="North West"
-*replace region="North_West" if region=="North West"
-*replace region="South _East" if region=="South East"
-*replace region="South _West" if region=="South West"
-*replace region="West_Midlands" if region=="West Midlands"
-*replace region="Yorkshire_and_The_Humber" if region=="Yorkshire and The Humber"
-*encode region, generate(region_num)
-*drop region
-reshape wide sum, i(index_date_stata region) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_region_non_primary_obj4.csv", replace
 
 
 *------------------------------------------------------------
@@ -619,25 +547,13 @@ export delimited using "output/threeway_condition_date_region_non_primary_obj4.c
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata stp) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata stp)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata stp)
 format index_date_stata %tdCCYY-NN-DD
 reshape wide sum, i(stp index_date_stata) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_stp_primary_obj4.csv", replace
-
-
-use `reshaped', clear
-
-*statsby sum=r(sum), by(condition index_date_stata stp) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata stp)
-format index_date_stata %tdCCYY-NN-DD
-reshape wide sum, i(stp index_date_stata) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_stp_non_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_stp_obj4.csv", replace
 
 
 *------------------------------------------------------------
@@ -646,7 +562,7 @@ export delimited using "output/threeway_condition_date_stp_non_primary_obj4.csv"
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata age_group) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata age_group)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata age_group)
 format index_date_stata %tdCCYY-NN-DD
 *encode age_group, generate(age_group_num)
 *drop age_group
@@ -654,20 +570,9 @@ reshape wide sum, i(age_group index_date_stata) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_age_group_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_age_group_obj4.csv", replace
 
 use `reshaped', clear
-
-*statsby sum=r(sum), by(condition index_date_stata age_group) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata age_group)
-format index_date_stata %tdCCYY-NN-DD
-*encode age_group, generate(age_group_num)
-*drop age_group
-reshape wide sum, i(age_group index_date_stata) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_age_group_non_primary_obj4.csv", replace
 
 *------------------------------------------------------------
 * Condition × date × sex
@@ -675,24 +580,14 @@ export delimited using "output/threeway_condition_date_age_group_non_primary_obj
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata sex) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata sex)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata sex)
 format index_date_stata %tdCCYY-NN-DD
 reshape wide sum, i(sex index_date_stata) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_sex_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_sex_obj4.csv", replace
 
-use `reshaped', clear
-
-*statsby sum=r(sum), by(condition index_date_stata sex) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata sex)
-format index_date_stata %tdCCYY-NN-DD
-reshape wide sum, i(sex index_date_stata) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_sex_non_primary_obj4.csv", replace
 
 *------------------------------------------------------------
 * Condition × date × ethnicity
@@ -700,78 +595,42 @@ export delimited using "output/threeway_condition_date_sex_non_primary_obj4.csv"
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata ethnicity) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata ethnicity)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata ethnicity)
 format index_date_stata %tdCCYY-NN-DD
 *replace ethnicity = subinstr(ethnicity, " ", "_", .)
 reshape wide sum, i(ethnicity index_date_stata) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_ethnicity_primary_obj4.csv", replace
-
-use `reshaped', clear
-
-*statsby sum=r(sum), by(condition index_date_stata ethnicity) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata ethnicity)
-format index_date_stata %tdCCYY-NN-DD
-*replace ethnicity = subinstr(ethnicity, " ", "_", .)
-reshape wide sum, i(ethnicity index_date_stata) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_ethnicity_non_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_ethnicity_obj4.csv", replace
 
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata ethnicity2) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata ethnicity2)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata ethnicity2)
 format index_date_stata %tdCCYY-NN-DD
 *replace ethnicity = subinstr(ethnicity, " ", "_", .)
 reshape wide sum, i(ethnicity2 index_date_stata) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_ethnicity2_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_ethnicity2_obj4.csv", replace
 
-use `reshaped', clear
 
-*statsby sum=r(sum), by(condition index_date_stata ethnicity2) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata ethnicity2)
-format index_date_stata %tdCCYY-NN-DD
-*replace ethnicity = subinstr(ethnicity2, " ", "_", .)
-reshape wide sum, i(ethnicity2 index_date_stata) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_ethnicity2_non_primary_obj4.csv", replace
 *------------------------------------------------------------
 * Condition × date × IMD
 *------------------------------------------------------------
 use `reshaped', clear
 
 *statsby sum=r(sum), by(condition index_date_stata imd) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_primary, by(condition index_date_stata imd)
+collapse (sum) sum=num_ae_visits, by(condition index_date_stata imd)
 format index_date_stata %tdCCYY-NN-DD
 *replace imd="5" if imd== "5 (Least Deprived)"
 reshape wide sum, i(imd index_date_stata) j(condition) string
 *gen date = string(index_date_stata, "%tdCCYY/NN/DD")
 gen date = string(index_date_stata, "%tdDD/NN/CCYY")
 order date
-export delimited using "output/threeway_condition_date_imd_primary_obj4.csv", replace
-
-use `reshaped', clear
-
-*statsby sum=r(sum), by(condition index_date_stata imd) clear: summarize num_pf_cons
-collapse (sum) sum=num_ae_cons_all_non_primary, by(condition index_date_stata imd)
-format index_date_stata %tdCCYY-NN-DD
-*replace imd="5" if imd== "5 (Least Deprived)"
-reshape wide sum, i(imd index_date_stata) j(condition) string
-*gen date = string(index_date_stata, "%tdCCYY/NN/DD")
-gen date = string(index_date_stata, "%tdDD/NN/CCYY")
-order date
-export delimited using "output/threeway_condition_date_imd_non_primary_obj4.csv", replace
+export delimited using "output/obj4/threeway_condition_date_imd_obj4.csv", replace
 
 
 *log close
-
-
