@@ -23,8 +23,8 @@ di "$logdir"
 *Close any log file
 cap log close
 *Open a log file
-*log using "output/denom/PF_WP2_P2_objective_1_denom_Dec26.log", replace
-log using "output/denom/run_objective_1_analysis_denom.log", replace
+log using "output/denom/PF_WP2_P2_objective_1_denom_Dec26.log", replace
+*log using "output/denom/run_objective_1_analysis_denom.log", replace
 
 *Load data for obj1 analysis, and save a copy dta
 cd "$projectdir"
@@ -208,7 +208,7 @@ foreach byvar in ethnicity ethnicity2 {
     frame put `byvar' inc_pt_all_eligible, into(temp_out)
     frame temp_out {
         collapse (sum) sum=inc_pt_all_eligible, by(`byvar')
-        export delimited using "output/oneway_`byvar'_denom.csv", replace
+        export delimited using "output/denom/oneway_`byvar'_denom.csv", replace
     }
     frame drop temp_out
 }

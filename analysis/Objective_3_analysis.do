@@ -181,7 +181,7 @@ preserve
 
 *statsby sum=r(sum), by(age_group) clear: summarize num_pf_cons_all
 collapse (sum) sum=num_PF_GP_cons_all, by(age_group)
-export delimited using "output/oneway_age_group_obj3.csv", replace
+export delimited using "output/obj3/oneway_age_group_obj3.csv", replace
 
 restore
 
